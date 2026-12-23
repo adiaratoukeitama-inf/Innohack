@@ -1,0 +1,19 @@
+# Secrets
+.env
+**/.env
+!**/.env.example
+
+# Backend
+innohack-backend/target/
+innohack-backend/uploads/
+*.log
+
+# Frontend
+innohack-frontend/node_modules/
+innohack-frontend/dist/
+
+# Outils
+.idea/
+.vscode/
+*.iml
+.DS_Store

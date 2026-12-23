@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Identite visuelle InnoHack : style Zenith, palette Emeraude
+   Toutes les pages utilisent ces valeurs : on ne les ecrit nulle part ailleurs.
+   ============================================================ */
+@theme {
+  /* Fonds */
+  --color-nuit: #03140f;
+  --color-nuit-2: #06281e;
+  --color-surface: #071d17;
+
+  /* Lignes et bordures */
+  --color-ligne: rgb(255 255 255 / 0.14);
+  --color-ligne-forte: rgb(255 255 255 / 0.28);
+
+  /* Textes */
+  --color-texte: #f2fbf6;
+  --color-texte-doux: #a9cdbe;
+  --color-texte-pale: #6f9686;
+
+  /* Accents */
+  --color-emeraude: #7cf29a;
+  --color-emeraude-fonce: #34c76f;
+  --color-menthe: #c2ffd0;
+  --color-ciel: #7dd3fc;
+  --color-alerte: #ff6b7a;
+
+  /* Polices */
+  --font-titre: "Unbounded", system-ui, sans-serif;
+  --font-texte: "Inter", system-ui, sans-serif;
+
+  /* Animations reutilisables : animate-apparait, animate-reflet, animate-flotte, animate-irise */
+  --animate-apparait: apparait 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-reflet: reflet 6s linear infinite;
+  --animate-flotte: flotte 7s ease-in-out infinite;
+  --animate-irise: irise 5s ease-in-out infinite alternate;
+    --animate-defile: defile 40s linear infinite;
+
+  @keyframes apparait {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+      @keyframes defile {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  }
+  @keyframes reflet {
+    to {
+      background-position: 250% 0;
+    }
+  }
+  @keyframes flotte {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--r, 0deg));
+    }
+    50% {
+      transform: translateY(-14px) rotate(calc(var(--r, 0deg) + 14deg));
+    }
+  }
+  @keyframes irise {
+    to {
+      filter: hue-rotate(35deg) brightness(1.1);
+    }
+  }
+}
+
+/* Titres larges en majuscules */
+@utility titre {
+  font-family: var(--font-titre);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* Degrade menthe - blanc - ciel, avec un reflet qui defile */
+@utility titre-degrade {
+  background-image: linear-gradient(90deg, #b8ffc8, #ffffff, #7dd3fc, #b8ffc8);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Carte sombre a fine bordure, la brique de base de toutes les pages */
+@utility carte {
+  background-color: rgb(3 14 12 / 0.6);
+  border: 1.5px solid var(--color-ligne);
+  border-radius: 1rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply text-texte font-texte antialiased;
+    min-height: 100vh;
+    background-color: var(--color-nuit);
+    background-image: linear-gradient(130deg, #03140f 0%, #06281e 40%, #0b3b3a 75%, #0d2b4a 100%);
+    background-attachment: fixed;
+  }
+
+  /* Le grain, par-dessus toute la page */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  }
+}
+
+/* Respect des personnes qui ont demande a reduire les animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

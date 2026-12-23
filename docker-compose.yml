@@ -1,0 +1,40 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: innohack
+      MYSQL_USER: innohack
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-innohack}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+    volumes:
+      - donnees-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./innohack-backend
+    env_file: ./innohack-backend/.env
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/innohack?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: innohack
+      DB_PASSWORD: ${MYSQL_PASSWORD:-innohack}
+      CORS_ORIGIN: http://localhost:3000
+    volumes:
+      - rapports:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend:
+    build: ./innohack-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  donnees-mysql:
+  rapports:

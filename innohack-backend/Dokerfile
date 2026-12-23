@@ -1,0 +1,24 @@
+# ---------- Etape 1 : compiler le projet avec Maven ----------
+FROM maven:3.9-eclipse-temurin-21 AS construction
+WORKDIR /app
+
+# D'abord le pom.xml seul : les dependances sont mises en cache
+# et ne sont retelechargees que si le pom.xml change
+COPY pom.xml .
+RUN mvn -B dependency:go-offline
+
+COPY src ./src
+RUN mvn -B package -DskipTests
+
+# ---------- Etape 2 : l'image finale, legere, avec seulement Java ----------
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+
+# On ne lance pas l'application en administrateur
+RUN useradd --system innohack && mkdir -p /app/uploads && chown innohack /app/uploads
+USER innohack
+
+COPY --from=construction /app/target/*.jar app.jar
+
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
